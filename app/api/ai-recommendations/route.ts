@@ -45,8 +45,15 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Valid prompt is required" }, { status: 400 })
     }
 
-    // Call the Python FastAPI service with enhanced features
-    const response = await fetch('http://localhost:8000/recommend', {
+    // In production, check for environment to use the right endpoint
+    const baseUrl = process.env.NEXT_PUBLIC_API_URL || process.env.VERCEL_URL || 'http://localhost:8000';
+    const apiEndpoint = process.env.NODE_ENV === 'production' 
+      ? `${baseUrl}/api/recommend` 
+      : 'http://localhost:8000/recommend';
+    
+    console.log(`Using API endpoint: ${apiEndpoint}`);
+    
+    const response = await fetch(apiEndpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

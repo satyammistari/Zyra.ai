@@ -6,7 +6,8 @@
     "build": "next build",
     "dev": "next dev",
     "lint": "next lint",
-    "start": "next start"
+    "start": "next start",
+    "debug-build": "set NODE_OPTIONS=--no-warnings && pnpm install && pnpm run build"
   },
   "dependencies": {
     "@ai-sdk/openai": "latest",
